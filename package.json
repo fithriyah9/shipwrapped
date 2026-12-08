@@ -1,0 +1,1 @@
+{"dependencies":{"@netlify/database":"^2.0.4","openai":"^4.104.0"},"description":"ShipWrapped — your builder year in review, unwrapped. Built for Netlify Unwrapped (Track 2).","name":"shipwrapped","private":true,"type":"module","version":"1.0.0"}

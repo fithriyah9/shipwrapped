@@ -1,0 +1,16 @@
+# ShipWrapped — Netlify Unwrapped (Track 2: Year in Review)
+# Featured primitives: Netlify AI Gateway (core narrative engine) + Netlify Database (core wrap storage / share links / view counts)
+
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"

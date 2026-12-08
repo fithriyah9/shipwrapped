@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShipWrapped — Your Builder Year, Unwrapped</title>
+<meta name="description" content="Turn your year of building into a swipeable story: your projects, commits, deploys and bugs — narrated by AI, stored on Netlify.">
+<link rel="stylesheet" href="/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="logo">🎁 Ship<strong>Wrapped</strong></div>
+  <div class="counter" id="counter" title="Wraps stored in Netlify Database">… builders unwrapped</div>
+</header>
+
+<main>
+  <!-- ============ LANDING / BUILDER ============ -->
+  <section id="view-build">
+    <div class="hero">
+      <h1>Your year of building,<br><span class="grad">unwrapped.</span></h1>
+      <p class="sub">Feed in your 2026 numbers — projects, commits, deploys, bugs, questionable amounts of coffee — and get a swipeable story of your year, narrated by AI and saved as a shareable link.</p>
+    </div>
+
+    <div class="personas">
+      <p class="personas-label">No numbers handy? Try a demo builder:</p>
+      <div class="persona-row" id="personaRow"></div>
+    </div>
+
+    <form id="wrapForm" class="card-form" autocomplete="off">
+      <label class="field full">
+        <span>Your name or handle</span>
+        <input id="f-name" type="text" maxlength="40" placeholder="e.g. Maya the Maker" required>
+      </label>
+
+      <div class="grid">
+        <label class="field"><span>🚀 Projects shipped</span><input id="f-projects" type="number" min="0" max="100000" inputmode="numeric" placeholder="12"></label>
+        <label class="field"><span>💾 Commits pushed</span><input id="f-commits" type="number" min="0" max="1000000" inputmode="numeric" placeholder="1840"></label>
+        <label class="field"><span>🔀 Pull requests merged</span><input id="f-prs" type="number" min="0" max="100000" inputmode="numeric" placeholder="260"></label>
+        <label class="field"><span>📦 Deploys</span><input id="f-deploys" type="number" min="0" max="100000" inputmode="numeric" placeholder="310"></label>
+        <label class="field"><span>🐛 Bugs squashed</span><input id="f-bugs" type="number" min="0" max="100000" inputmode="numeric" placeholder="145"></label>
+        <label class="field"><span>⌨️ Lines of code (thousands)</span><input id="f-loc" type="number" min="0" max="100000" inputmode="numeric" placeholder="96"></label>
+        <label class="field"><span>☕ Cups of coffee</span><input id="f-coffee" type="number" min="0" max="100000" inputmode="numeric" placeholder="412"></label>
+        <label class="field"><span>🌙 Late nights</span><input id="f-lateNights" type="number" min="0" max="366" inputmode="numeric" placeholder="38"></label>
+        <label class="field"><span>🧰 New tools learned</span><input id="f-tools" type="number" min="0" max="500" inputmode="numeric" placeholder="9"></label>
+        <label class="field"><span>🔥 Longest streak (days)</span><input id="f-streak" type="number" min="0" max="366" inputmode="numeric" placeholder="47"></label>
+      </div>
+
+      <label class="field full">
+        <span>🏆 Your biggest win, in your words (optional)</span>
+        <input id="f-win" type="text" maxlength="140" placeholder="e.g. Launched my first paid product in March">
+      </label>
+
+      <button type="submit" class="cta" id="generateBtn">Unwrap my year ✨</button>
+      <p class="fineprint">Free, no sign-up. Your wrap is narrated by the Netlify AI Gateway and — only when you tap “save” — stored in Netlify Database behind a random share link.</p>
+      <p class="error" id="formError" hidden></p>
+    </form>
+
+    <div class="wall" id="wall" hidden>
+      <h2>Fresh from the wall</h2>
+      <div class="wall-row" id="wallRow"></div>
+    </div>
+  </section>
+
+  <!-- ============ STORY ============ -->
+  <section id="view-story" hidden>
+    <div class="story-head">
+      <button class="ghost" id="backBtn">← New wrap</button>
+      <div class="dots" id="dots"></div>
+      <span class="views" id="viewsBadge" hidden></span>
+    </div>
+
+    <div class="stage" id="stage" tabindex="0" aria-label="Your wrapped story. Use arrow keys or tap to move through cards.">
+      <article class="wcard" id="wcard">
+        <div class="wcard-inner">
+          <p class="kicker" id="c-kicker"></p>
+          <h2 class="big" id="c-big"></h2>
+          <p class="label" id="c-label"></p>
+          <p class="caption" id="c-caption"></p>
+          <div class="extra" id="c-extra"></div>
+        </div>
+        <div class="card-foot">ShipWrapped · 2026</div>
+      </article>
+    </div>
+
+    <div class="story-actions">
+      <button class="ghost" id="prevBtn">‹ Prev</button>
+      <button class="ghost" id="pngBtn">⬇ Card as PNG</button>
+      <button class="ghost" id="nextBtn">Next ›</button>
+    </div>
+
+    <div class="sharebox" id="shareBox" hidden>
+      <button class="cta small" id="saveBtn">Save wrap &amp; get my share link 🔗</button>
+      <div class="sharelink" id="shareLink" hidden>
+        <input id="shareUrl" readonly>
+        <button class="ghost" id="copyBtn">Copy</button>
+      </div>
+      <p class="fineprint" id="shareNote"></p>
+    </div>
+    <p class="ai-badge" id="aiBadge" hidden></p>
+  </section>
+</main>
+
+<footer>
+  <p>Built for <strong>Netlify Unwrapped</strong> · Narration by <strong>Netlify AI Gateway</strong> · Wraps stored in <strong>Netlify Database</strong></p>
+</footer>
+
+<script src="/app.js" type="module"></script>
+</body>
+</html>
